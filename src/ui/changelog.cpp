@@ -6,6 +6,13 @@ namespace fd::ui {
 
 const std::vector<ReleaseNotes>& changelog() {
     static const std::vector<ReleaseNotes> notes = {
+        {"1.14.3",
+         {},
+         {},
+         {{L"Linux: l'AppImage si può installare con “Da GitHub” dell'installatore di pacchetti di CachyOS, "
+           L"senza finire due volte nel menu.",
+           L"Linux: the AppImage can be installed with “From GitHub” of the CachyOS package installer, without "
+           L"ending up twice in the menu."}}},
         {"1.14.2",
          {},
          {{L"Linux: versione di prova dell'aggiornamento automatico, senza altre novità.",

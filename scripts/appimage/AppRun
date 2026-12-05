@@ -3,6 +3,7 @@
 # (~/Applications/FeliDesk.AppImage and the menu of applications); that copy then updates itself.
 #   --install      install without starting          --remove       take the installation away
 #   --no-install   run from where the file is now     --felidesk-version
+# A file that a manager of AppImages has put in the menu is left where it is: it is not installed twice.
 # Everything else goes to the program ("stop", "view ID", "--minimized"...).
 set -eu
 HERE=$(dirname "$(readlink -f "$0")")
@@ -29,6 +30,11 @@ need_libraries() {
 
 elsewhere() { # the file that was opened is not the installed one
   [ -n "${APPIMAGE:-}" ] && [ "$(readlink -f "$APPIMAGE")" != "$(readlink -f "$DEST" 2>/dev/null || echo "$DEST")" ]
+}
+
+managed() { # another program (the package installer of CachyOS, say) already put this file in the menu
+  [ -n "${APPIMAGE:-}" ] || return 1
+  grep -qsF -- "$APPIMAGE" "$SHARE"/applications/*.desktop
 }
 
 install_copy() {
@@ -67,7 +73,7 @@ esac
 need_libraries
 
 # opened by hand, from somewhere else than where it is installed
-if [ $# -eq 0 ] && elsewhere; then
+if [ $# -eq 0 ] && elsewhere && ! managed; then
   installed=""
   [ -x "$DEST" ] && installed=$("$DEST" --felidesk-version 2>/dev/null || true)
   # never an older version over a newer one

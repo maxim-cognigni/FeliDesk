@@ -46,8 +46,11 @@ CON L'APPIMAGE (il modo consigliato su CachyOS e Arch): scarica FeliDesk-VERSION
 poi rendilo eseguibile e aprilo (anche dal gestore di file):
     chmod +x FeliDesk-*-x86_64.AppImage
     ./FeliDesk-*-x86_64.AppImage
-Al primo avvio si copia in ~/Applications/FeliDesk.AppImage, si aggiunge al menu delle applicazioni e
-al comando "felidesk"; il file scaricato poi si puo' cancellare. Se manca una libreria lo dice, con il
+Su CachyOS si puo' anche installare dall'Installatore di pacchetti: AppImage > "Da GitHub..." e
+incolla https://github.com/maxim-cognigni/FeliDesk (in quel caso resta il file che mette lui).
+Aprendolo a mano, al primo avvio si copia in ~/Applications/FeliDesk.AppImage, si aggiunge al menu
+delle applicazioni e al comando "felidesk"; il file scaricato poi si puo' cancellare.
+Se manca una libreria lo dice, con il
 comando per installarla (le librerie sono quelle elencate sopra, piu' curl).
 Si aggiorna da solo: cerca le versioni nuove su GitHub e, quando premi "Aggiorna", scarica il file,
 controlla la firma di chi pubblica, lo mette al posto del vecchio e riparte.

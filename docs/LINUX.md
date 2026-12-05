@@ -278,7 +278,9 @@ OpenH264 8-10 ms). AMD e Intel (VA-API) non sono fatti: in WSL il driver VA-API 
 ### AppImage e aggiornamenti
 `scripts/package-appimage.sh` mette il programma in un AppImage (runtime `type2-runtime` 20251108, controllato
 con la sua impronta; le librerie restano quelle del sistema). `scripts/appimage/AppRun` al primo avvio lo
-installa per l'utente. `update/updater_linux.cpp` legge le release `linux-X.Y.Z` e scarica con `curl`; il file
+installa per l'utente, tranne se un altro gestore (per esempio quello di CachyOS, "Da GitHub") l'ha gia'
+messo nel menu. L'AppImage va allegato anche alla release stabile (`vX.Y.Z`): quel gestore legge solo quella.
+`update/updater_linux.cpp` legge le release `linux-X.Y.Z` e scarica con `curl`; il file
 prende il posto di quello in uso solo con la firma giusta, creata con `felidesk_sign sign-appimage CHIAVE FILE
 VERSIONE` (il messaggio firmato e' diverso da quello di Windows). Provati con una chiave di prova e un `curl`
 finto: installazione al primo avvio, ricerca, "Aggiorna", sostituzione e riavvio (Xvfb).
