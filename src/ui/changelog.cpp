@@ -6,6 +6,10 @@ namespace fd::ui {
 
 const std::vector<ReleaseNotes>& changelog() {
     static const std::vector<ReleaseNotes> notes = {
+        {"1.14.4",
+         {},
+         {{L"Linux: aggiornamento di prova, senza altre novità.", L"Linux: a trial update, with nothing else new."}},
+         {}},
         {"1.14.3",
          {},
          {},
