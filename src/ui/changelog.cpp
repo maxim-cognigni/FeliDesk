@@ -6,6 +6,11 @@ namespace fd::ui {
 
 const std::vector<ReleaseNotes>& changelog() {
     static const std::vector<ReleaseNotes> notes = {
+        {"1.14.2",
+         {},
+         {{L"Linux: versione di prova dell'aggiornamento automatico, senza altre novità.",
+           L"Linux: a trial of the automatic update, with nothing else new."}},
+         {}},
         {"1.14.1",
          {{L"Linux: FeliDesk è anche un unico file AppImage che al primo avvio si installa nel menu e poi si "
            L"aggiorna da GitHub, con file firmati.",
