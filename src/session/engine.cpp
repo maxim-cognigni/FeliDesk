@@ -26,6 +26,7 @@ extern char** environ;
 #include <algorithm>
 
 #include "core/log.h"
+#include "default_server.h"
 
 namespace fd {
 namespace {
@@ -307,8 +308,16 @@ void Engine::configureNetwork() {
     if (s.hostServer) {
         url = "ws://127.0.0.1:" + std::to_string(s.serverPort);
         key = s.serverKey;
+    } else if (url.empty() && usingDefaultServer()) {
+        url = FD_DEFAULT_SERVER_URL;
+        key = FD_DEFAULT_SERVER_KEY;
     }
     signaling_->configure(url, key);
+}
+
+bool Engine::usingDefaultServer() const {
+    return defaultServer_ && std::string(FD_DEFAULT_SERVER_URL).size() > 0 && config_->settings().serverUrl.empty() &&
+           !config_->settings().hostServer;
 }
 
 std::vector<std::string> Engine::inviteLinks() const {

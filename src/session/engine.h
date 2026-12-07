@@ -40,6 +40,9 @@ public:
     void renewCode();
     NetworkState network() const;
     void applySettings();  // after network settings changed
+    // the programs (not the tests) switch this on: with no server set, the one built in is used, if any
+    void useDefaultServer(bool on = true) { defaultServer_ = on; }
+    bool usingDefaultServer() const;
     // Empty password removes unattended password access.
     void setUnattendedPassword(const std::string& password);
     std::vector<std::string> inviteLinks() const;  // while hosting the server
@@ -91,6 +94,7 @@ private:
     std::unique_ptr<net::SignalingClient> signaling_;
     std::unique_ptr<net::RendezvousServer> server_;
     std::string serverFingerprint_;
+    bool defaultServer_ = false;
     struct Resume {
         ResumeGrant grant;
         uint64_t expires = 0;  // 0 while the session is alive

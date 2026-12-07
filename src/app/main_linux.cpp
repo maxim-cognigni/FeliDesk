@@ -565,7 +565,7 @@ const char* endText(const std::string& reason) {
 int runView(Engine& engine, const Options& o) {
     engine.start();
     std::printf("FeliDesk %s: collegamento a %s...\n", FD_VERSION_STRING, spaced(o.id).c_str());
-    if (engine.config().settings().serverUrl.empty()) {
+    if (engine.config().settings().serverUrl.empty() && !engine.usingDefaultServer()) {
         std::fprintf(stderr, "nessun server impostato: felidesk config --invite LINK\n");
         return 2;
     }
@@ -732,6 +732,7 @@ int main(int argc, char** argv) {
     logInit(data / "felidesk.log", false);
     try {
         Engine engine(data);
+        engine.useDefaultServer();
         applyOptions(engine, o);
         if (o.command == "config") {
             const Settings s = engine.config().settings();

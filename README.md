@@ -105,14 +105,19 @@ The project has **not been independently audited**. Details (in Italian):
 1. Download `FeliDesk-Setup-<version>.exe` from the repository's **Releases** page on both
    computers. A portable `.zip` is produced by the packaging script. The program has no commercial
    code-signing certificate, so Windows SmartScreen may warn you.
-2. On one computer choose **Host on this PC** and send the invite to your friend, who pastes it into
-   FeliDesk. The invite contains the server key: share it privately.
-3. To connect from the Internet, forward on the router of the hosting PC **TCP 21116**,
-   **UDP 21116** and **UDP 49160–49200**. Behind carrier-grade NAT this is not possible: use IPv6,
-   a VPN or a server reachable by both.
-4. Type the other computer's ID, choose how to authenticate and accept the request on the other side.
+2. Open FeliDesk on both computers: it connects by itself to the project's server, which only puts
+   the two computers in touch and cannot read anything.
+3. Type the other computer's ID, choose how to authenticate and accept the request on the other side.
 
-A standalone server is also available:
+**Using a server of your own** (optional): choose **Host on this PC** and send the invite to your
+friend, who pastes it into FeliDesk; the invite contains the server key, so share it privately. To
+connect from the Internet, forward on the router of the hosting PC **TCP 21116**, **UDP 21116** and
+**UDP 49160–49200**. Behind carrier-grade NAT this is not possible: use IPv6, a VPN or a server
+reachable by both.
+
+A standalone server is also available (the programs built from this repository have no default
+server: set one in Settings > Network, or put `ws://address:port` and the key on two lines in
+`resources/default-server.local` before building):
 
 ```powershell
 .\FeliDeskServer.exe --public-ip 203.0.113.7

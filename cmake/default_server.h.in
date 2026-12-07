@@ -1,0 +1,7 @@
+#pragma once
+
+// The server a fresh FeliDesk connects to without any setup. It is read at build time from
+// resources/default-server.local (not in the repository: line 1 the address, line 2 the access key).
+// Without that file there is no default server and the person sets one in Settings > Network.
+#define FD_DEFAULT_SERVER_URL "@FD_DEFAULT_SERVER_URL@"
+#define FD_DEFAULT_SERVER_KEY "@FD_DEFAULT_SERVER_KEY@"

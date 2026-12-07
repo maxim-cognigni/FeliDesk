@@ -136,6 +136,7 @@ int App::run(const AppOptions& options) {
     logInit(options_.dataDirectory / "felidesk.log");
     try {
         engine_ = std::make_unique<Engine>(options_.dataDirectory);
+        engine_->useDefaultServer();
         setLanguage(engine_->config().settings().language);
     } catch (const std::exception& e) {
         FD_ERROR("startup failed: {}", e.what());

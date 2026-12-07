@@ -101,6 +101,7 @@ int App::run(const AppOptions& options) {
     }
     try {
         engine_ = std::make_unique<Engine>(options_.dataDirectory);
+        engine_->useDefaultServer();
         setLanguage(engine_->config().settings().language);
         GfxCore::get();
     } catch (const std::exception& e) {
