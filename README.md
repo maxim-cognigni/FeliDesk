@@ -19,39 +19,15 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/home.png" alt="FeliDesk home: your ID and temporary code, connecting to another computer, saved computers" width="860">
+  <img src="docs/images/connect.gif" alt="A helped person shares an ID and accepts the request; the helper connects" width="640">
 </p>
 
 ## Why FeliDesk
 
-FeliDesk is built for one job: the person who fixes the family's computers, and the person they
-help. It is free for noncommercial use, so there is no "commercial use detected" check and no
-FeliDesk account for either side. The person being helped stays in charge: every request shows
-a verification code and what will be allowed, and the session can be ended at once.
-
-How it compares on the points that matter for this job (checked against each product's own
-documentation, December 2026; they change, so check before relying on them):
-
-| | Account needed | Free use | Notes |
-|---|---|---|---|
-| **FeliDesk** | none | noncommercial | Signed in-app updates, no ads |
-| Windows Quick Assist | the helper signs in with a Microsoft account | yes, built into Windows 11 | [Microsoft Learn](https://learn.microsoft.com/windows/client-management/client-tools/quick-assist) |
-| Chrome Remote Desktop | not checked | yes | The code works once and the host is asked to reconfirm every 30 minutes ([Google](https://support.google.com/chrome/answer/1649523)) |
-| AnyDesk, TeamViewer | free tier | private use only | Both may flag use they consider work-related and limit sessions ([AnyDesk](https://anydesk.com/en/commercial-use), [TeamViewer](https://www.teamviewer.com/en-us/global/support/knowledge-base/teamviewer-classic/licensing/personal-use/commercial-use-suspected)) |
-| RustDesk | none | yes, open source (AGPL-3.0) | Wayland support is described as experimental ([docs](https://rustdesk.com/docs/en/manual/linux/)) |
-
-The source code is public but FeliDesk is **not open source**: the licence is
-[PolyForm Noncommercial 1.0.0](LICENSE). Linux is still a preview. The project has not been
-independently audited.
-
-## Helping someone, step by step
-
-1. Both of you install FeliDesk (Windows: the setup from **Releases**; Linux: the AppImage).
-2. The person who will be helped opens FeliDesk. It shows an ID and a temporary code.
-3. The helper types the ID, chooses the code and sends the request.
-4. The person being helped checks the verification code, chooses what to allow and accepts.
-
-The detailed setup is in [Getting started](#getting-started).
+Built for the person who fixes the family's computers, and the person they help. No account for
+either side, no "commercial use detected" check, and the helped person always stays in control.
+Free for noncommercial use ([PolyForm Noncommercial](LICENSE): public code, **not** open source).
+Linux is a preview. Being helped? Read the [short guide (Italian)](docs/AIUTATO.md).
 
 ## Features
 
@@ -161,62 +137,9 @@ the Linux pre-releases on the **Releases** page; build and test notes (in Italia
   administrator do not receive remote input.
 - One incoming session at a time, up to four outgoing.
 
-## Building
+## Building and development
 
-Requirements: Visual Studio Build Tools 2022 (C++ x64, including CMake and Ninja), Windows 10/11
-SDK and Git. Python with Pillow is only needed to regenerate the icons from the SVG drawings in
-`resources/logo` (`python scripts/make_icon.py`, verify with `--check`).
-
-```powershell
-.\scripts\fetch-deps.ps1
-```
-
-```powershell
-.\scripts\build.ps1
-```
-
-```powershell
-.\build\Release\bin\felidesk_tests.exe
-```
-
-The tests open a window with moving shapes in the top left corner for the video checks; `--quiet`
-hides it. `--filter congestion --net` measures delay over simulated narrow lines.
-
-```powershell
-.\scripts\package.ps1
-```
-
-Packages are written to `dist\`.
-
-## Project layout
-
-| Folder | Content |
-|---|---|
-| `src/core` | utilities, settings, log, images |
-| `src/crypto` | identity, signatures, DPAPI, J-PAKE |
-| `src/net` | signalling, rendezvous server, WebRTC connection |
-| `src/session` | engine, incoming and outgoing sessions, protocol |
-| `src/video` | capture, GPU conversion, encoding, decoding, rate control |
-| `src/audio` | WASAPI and Opus |
-| `src/input` | mouse, keyboard, clipboard |
-| `src/files` | file transfer and shared folder |
-| `src/update` | signed updates from GitHub releases |
-| `src/ui` | Direct2D interface |
-| `src/app`, `server`, `installer`, `tools`, `tests` | executables |
-
-The engine (`fd_core`) does not depend on the interface and is tested without windows.
-
-```
-Viewer                              Rendezvous server                          Controlled PC
-  |  signed messages  ------------------>  relayed  ------------------>  signature check, request
-  |<====================== encrypted WebRTC (direct, or TURN relay) ===========================>|
-  |  channels: control · video · audio · input · file · motion                                  |
-```
-
-## Command line
-
-`FeliDesk.exe --data-dir <folder>` uses a separate profile (handy to test two instances).
-`--minimized` starts in the notification area.
+Build steps, project layout and command line: [docs/SVILUPPO.md](docs/SVILUPPO.md).
 
 ## Documentation
 
