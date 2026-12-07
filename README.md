@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/connect.gif" alt="A helped person shares an ID and accepts the request; the helper connects" width="640">
+  <img src="docs/images/connect.gif" alt="A helped person shares an ID and accepts the request; the helper connects" width="860">
 </p>
 
 ## Why FeliDesk
