@@ -5,12 +5,13 @@
 <h1 align="center">FeliDesk</h1>
 
 <p align="center">
-  Remote desktop for Windows, made for helping a friend: see and control each other's PC,<br>
-  with sound, files and chat, over an end-to-end encrypted connection.
+  <b>Helping a friend or relative with their PC? Connect, see their screen, fix it.</b><br>
+  No account, no ads, end-to-end encrypted. Free for noncommercial use.
 </p>
 
 <p align="center">
-  Windows 10/11 x64 · Linux x86_64 (preview) · C++20 · English and Italian
+  See and control each other's PC, with sound, files and chat.<br>
+  Windows 10/11 x64 · Linux x86_64 (preview) · English and Italian
 </p>
 
 <p align="center">
@@ -20,6 +21,37 @@
 <p align="center">
   <img src="docs/images/home.png" alt="FeliDesk home: your ID and temporary code, connecting to another computer, saved computers" width="860">
 </p>
+
+## Why FeliDesk
+
+FeliDesk is built for one job: the person who fixes the family's computers, and the person they
+help. It is free for noncommercial use, so there is no "commercial use detected" check and no
+FeliDesk account for either side. The person being helped stays in charge: every request shows
+a verification code and what will be allowed, and the session can be ended at once.
+
+How it compares on the points that matter for this job (checked against each product's own
+documentation, December 2026; they change, so check before relying on them):
+
+| | Account needed | Free use | Notes |
+|---|---|---|---|
+| **FeliDesk** | none | noncommercial | Signed in-app updates, no ads |
+| Windows Quick Assist | the helper signs in with a Microsoft account | yes, built into Windows 11 | [Microsoft Learn](https://learn.microsoft.com/windows/client-management/client-tools/quick-assist) |
+| Chrome Remote Desktop | not checked | yes | The code works once and the host is asked to reconfirm every 30 minutes ([Google](https://support.google.com/chrome/answer/1649523)) |
+| AnyDesk, TeamViewer | free tier | private use only | Both may flag use they consider work-related and limit sessions ([AnyDesk](https://anydesk.com/en/commercial-use), [TeamViewer](https://www.teamviewer.com/en-us/global/support/knowledge-base/teamviewer-classic/licensing/personal-use/commercial-use-suspected)) |
+| RustDesk | none | yes, open source (AGPL-3.0) | Wayland support is described as experimental ([docs](https://rustdesk.com/docs/en/manual/linux/)) |
+
+The source code is public but FeliDesk is **not open source**: the licence is
+[PolyForm Noncommercial 1.0.0](LICENSE). Linux is still a preview. The project has not been
+independently audited.
+
+## Helping someone, step by step
+
+1. Both of you install FeliDesk (Windows: the setup from **Releases**; Linux: the AppImage).
+2. The person who will be helped opens FeliDesk. It shows an ID and a temporary code.
+3. The helper types the ID, chooses the code and sends the request.
+4. The person being helped checks the verification code, chooses what to allow and accepts.
+
+The detailed setup is in [Getting started](#getting-started).
 
 ## Features
 
