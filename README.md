@@ -18,10 +18,6 @@
   Nicholas Ardito · Maxim Cognigni
 </p>
 
-<p align="center">
-  <img src="docs/images/connect.gif" alt="A helped person shares an ID and accepts the request; the helper connects" width="860">
-</p>
-
 ## Why FeliDesk
 
 Built for the person who fixes the family's computers, and the person they help. No account for
