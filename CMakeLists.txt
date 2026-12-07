@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.24)
 set(CMAKE_POLICY_DEFAULT_CMP0077 NEW)
 set(CMAKE_POLICY_DEFAULT_CMP0091 NEW)
-project(FeliDesk VERSION 1.15.0 LANGUAGES C CXX)
+project(FeliDesk VERSION 1.15.1 LANGUAGES C CXX)
 
 if(WIN32)
   if(NOT MSVC)
@@ -95,6 +95,13 @@ foreach(pair "FD_UPDATE_PUBLIC_KEY;update-key.pub")
   endif()
 endforeach()
 configure_file(${CMAKE_SOURCE_DIR}/cmake/update_config.h.in ${CMAKE_BINARY_DIR}/generated/update_config.h @ONLY)
+
+option(FD_BUSINESS "Build with the network settings (own server, hosting, invites)" OFF)
+if(FD_BUSINESS)
+  set(FD_BUSINESS_VALUE 1)
+else()
+  set(FD_BUSINESS_VALUE 0)
+endif()
 
 # default server: kept out of the repository, read from resources/default-server.local when it exists
 set(FD_DEFAULT_SERVER_URL "")

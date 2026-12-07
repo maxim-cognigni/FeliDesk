@@ -6,6 +6,13 @@ namespace fd::ui {
 
 const std::vector<ReleaseNotes>& changelog() {
     static const std::vector<ReleaseNotes> notes = {
+        {"1.15.1",
+         {},
+         {},
+         {{L"Tolte le impostazioni di rete: FeliDesk usa sempre il server del progetto, senza invito né "
+           L"configurazione. Un server proprio resta nella versione business.",
+           L"Network settings removed: FeliDesk always uses the project's server, with no invite or setup. Using "
+           L"a server of your own stays in the business build."}}},
         {"1.15.0",
          {{L"FeliDesk si collega da solo al server del progetto: non serve più alcun invito né configurazione. "
            L"Si può ancora usare un server proprio, o ospitarlo sul proprio PC.",

@@ -109,14 +109,14 @@ The project has **not been independently audited**. Details (in Italian):
    the two computers in touch and cannot read anything.
 3. Type the other computer's ID, choose how to authenticate and accept the request on the other side.
 
-**Using a server of your own** (optional): choose **Host on this PC** and send the invite to your
-friend, who pastes it into FeliDesk; the invite contains the server key, so share it privately. To
-connect from the Internet, forward on the router of the hosting PC **TCP 21116**, **UDP 21116** and
-**UDP 49160–49200**. Behind carrier-grade NAT this is not possible: use IPv6, a VPN or a server
-reachable by both.
+**Using a server of your own** is only in the business build (`-DFD_BUSINESS=ON`): choose **Host on this
+PC** and send the invite to your friend, who pastes it into FeliDesk; the invite contains the server key,
+so share it privately. To connect from the Internet, forward on the router of the hosting PC **TCP 21116**,
+**UDP 21116** and **UDP 49160–49200**. Behind carrier-grade NAT this is not possible: use IPv6, a VPN or a
+server reachable by both.
 
 A standalone server is also available (the programs built from this repository have no default
-server: set one in Settings > Network, or put `ws://address:port` and the key on two lines in
+server: put `ws://address:port` and the key on two lines in
 `resources/default-server.local` before building):
 
 ```powershell

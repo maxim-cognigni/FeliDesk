@@ -3,5 +3,8 @@
 // The server a fresh FeliDesk connects to without any setup. It is read at build time from
 // resources/default-server.local (not in the repository: line 1 the address, line 2 the access key).
 // Without that file there is no default server and the person sets one in Settings > Network.
+// 0: the network settings (own server, hosting, invites) are not offered and the default server is always
+// used; 1: the business build, with everything. Choose with -DFD_BUSINESS=ON.
+#define FD_BUSINESS @FD_BUSINESS_VALUE@
 #define FD_DEFAULT_SERVER_URL "@FD_DEFAULT_SERVER_URL@"
 #define FD_DEFAULT_SERVER_KEY "@FD_DEFAULT_SERVER_KEY@"

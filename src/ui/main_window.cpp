@@ -1,5 +1,7 @@
 #include "ui/main_window.h"
 
+#include "default_server.h"
+
 #ifdef _WIN32
 #include <shellapi.h>
 #endif
@@ -295,7 +297,7 @@ float MainWindow::connectHeight() const {
 
 void MainWindow::home(Ui& ui, Rect area) {
     Engine& engine = App::get().engine();
-    const bool setup = engine.network().status == net::ServerStatus::NotConfigured &&
+    const bool setup = FD_BUSINESS && engine.network().status == net::ServerStatus::NotConfigured &&
                        !engine.config().settings().hostServer;
     const bool wide = area.w >= 940;
     const float bannerH = setup ? (area.w < 900 ? 160.0f : 116.0f) : 0.0f;
@@ -692,7 +694,7 @@ void MainWindow::thisComputer(Ui& ui, const Rect& r) {
                     L"Anyone with the code gets in without asking you.");
     else
         footer = tr(L"Ogni richiesta attende la tua conferma.", L"Every request waits for your approval.");
-    if (net.hosting && net.status == net::ServerStatus::Online) {
+    if (FD_BUSINESS && net.hosting && net.status == net::ServerStatus::Online) {
         const std::wstring copy = tr(L"Copia invito", L"Copy invite");
         const float w = ui.buttonWidth(copy, true, 32);
         if (ui.button("home.invite", foot.takeRight(w, 10).inset(0, -4), copy, ButtonKind::Subtle, icon::kLink)) {
@@ -1037,6 +1039,7 @@ void MainWindow::settings(Ui& ui, Rect area) {
     ui.card(menu);
     Rect items = menu.inset(12, 14);
     for (int i = 0; i < 5; ++i) {
+        if (!FD_BUSINESS && i == 2) continue;  // the network page is only in the business build
         const Rect r = items.takeTop(44, 6);
         const bool selected = section_ == i;
         if (ui.clicked("settings.menu" + std::to_string(i), r) && !selected) {

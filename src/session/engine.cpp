@@ -270,6 +270,13 @@ void Engine::applySettings() {
 void Engine::configureNetwork() {
     if (!signaling_) return;
     Settings s = config_->settings();
+#if !FD_BUSINESS
+    if (usingDefaultServer()) {  // no own server and no hosting: whatever an older version stored is ignored
+        s.hostServer = false;
+        s.serverUrl.clear();
+        s.serverKey.clear();
+    }
+#endif
     std::string url = s.serverUrl, key = s.serverKey;
     std::string wanted;
     if (s.hostServer) {
@@ -316,8 +323,12 @@ void Engine::configureNetwork() {
 }
 
 bool Engine::usingDefaultServer() const {
-    return defaultServer_ && std::string(FD_DEFAULT_SERVER_URL).size() > 0 && config_->settings().serverUrl.empty() &&
-           !config_->settings().hostServer;
+    if (!defaultServer_ || std::string(FD_DEFAULT_SERVER_URL).empty()) return false;
+#if FD_BUSINESS
+    return config_->settings().serverUrl.empty() && !config_->settings().hostServer;
+#else
+    return true;
+#endif
 }
 
 std::vector<std::string> Engine::inviteLinks() const {

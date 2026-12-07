@@ -14,7 +14,7 @@ quello che succede e puoi fermarlo quando vuoi.
 ## 2. Dai l'ID a chi ti aiuta
 
 Aprendo FeliDesk vedi un **ID** di 9 cifre e un **codice temporaneo**. Comunicali a voce o per
-messaggio a chi ti aiuta. Se ti manda un **invito**, incollalo in FeliDesk come ti indica.
+messaggio a chi ti aiuta.
 
 ## 3. Controlla e accetta
 

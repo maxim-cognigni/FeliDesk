@@ -13,8 +13,8 @@ Windows serve il *Media Feature Pack*.
 
 | Pacchetto | Come si usa |
 |---|---|
-| `FeliDesk-Setup-1.15.0.exe` | Installa per l'utente corrente (non servono diritti di amministratore), crea il collegamento nel menu Start e si rimuove da *Impostazioni › App*. |
-| `FeliDesk-1.15.0-portable.zip` | Estrai tutta la cartella e avvia `FeliDesk.exe`. Dati e identità restano nella sottocartella `data`. |
+| `FeliDesk-Setup-1.15.1.exe` | Installa per l'utente corrente (non servono diritti di amministratore), crea il collegamento nel menu Start e si rimuove da *Impostazioni › App*. |
+| `FeliDesk-1.15.1-portable.zip` | Estrai tutta la cartella e avvia `FeliDesk.exe`. Dati e identità restano nella sottocartella `data`. |
 
 Il programma non è firmato con un certificato commerciale: Windows SmartScreen può mostrare
 "Windows ha protetto il PC". Se il file proviene da te (controlla l'impronta in `SHA256SUMS.txt`),
@@ -30,9 +30,9 @@ identità, ID, impostazioni e server restano.
 
 ## 2. Primo collegamento: il server di rendezvous
 
-**Dalla 1.15.0 non devi fare nulla:** FeliDesk si collega da solo al server del progetto, che serve solo a
-mettere in contatto i due PC e non vede i contenuti. Quello che segue serve solo se vuoi usare o ospitare
-un server tuo.
+**Non devi fare nulla:** FeliDesk si collega da solo al server del progetto, che serve solo a mettere in
+contatto i due PC e non vede i contenuti. Le istruzioni che seguono (server proprio, inviti, porte) valgono
+solo per la versione business, compilata con `-DFD_BUSINESS=ON`.
 
 Per trovarsi tramite ID, i due PC devono parlare con lo stesso **server di rendezvous**: un piccolo
 programma che li mette in contatto e non vede i contenuti. Basta una di queste soluzioni.
